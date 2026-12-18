@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+:root {
+  --void: #0A0708;
+  --surface: #140E10;
+  --surface-elevated: #1D1417;
+  --ember: #FF4D1C;
+  --cheese: #FFC83D;
+  --berry: #FF2E7E;
+  --mint: #3DFFC4;
+  --cream: #FFF3E0;
+  --cream-muted: rgba(255, 243, 224, 0.68);
+  --hairline: rgba(255, 243, 224, 0.11);
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--void);
+    color: var(--cream);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--void);
+    color: var(--cream);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--cheese);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle film grain overlay */
+.lab-grain {
+  background-image: radial-gradient(rgba(255, 243, 224, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Thin lab grid backdrop */
+.lab-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 243, 224, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 243, 224, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Display text stroke */
+.text-stroke-cream {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 243, 224, 0.85);
+}
+
+.text-stroke-ember {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ember);
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Slow orbital spin for hero frame */
+@keyframes slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-orbit {
+  animation: slow-orbit 28s linear infinite;
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+@keyframes pop-topping {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop-topping {
+  animation: pop-topping 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Viewfinder corner brackets */
+.viewfinder {
+  position: relative;
+}
+
+.viewfinder::before,
+.viewfinder::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.viewfinder::before {
+  top: 10px;
+  left: 10px;
+  border-top: 1.5px solid rgba(255, 200, 61, 0.7);
+  border-left: 1.5px solid rgba(255, 200, 61, 0.7);
+}
+
+.viewfinder::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 1.5px solid rgba(255, 77, 28, 0.7);
+  border-right: 1.5px solid rgba(255, 77, 28, 0.7);
+}
+
+/* Hide custom cursor on touch/coarse pointer devices */
+@media (pointer: coarse) {
+  .custom-cursor-layer {
+    display: none !important;
+  }
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-slow-orbit,
+  .animate-float-gentle,
+  .animate-pop-topping {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Annu Cake & Pizza Cafe — The Oven-Glow Lab",
+  "description": "Wood-fired 450°C artisan pizzas, 100% eggless custom celebration cakes, and midnight delivery from Annu Cake & Pizza Cafe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
